@@ -2,10 +2,11 @@
 import MenuNavBar from "../components/menuNavBar";
 import HeaderMenuNavBar from "../components/headerMenuNavBar";
 import { useMenu } from "../hooks/useCategoriaMenu";
+import Loading from "../components/loading";
 export default function PublicLanding() {
   const { categoriaMenu, loading, error } = useMenu();
 
-  if (loading) return <p>Cargando menú...</p>;
+  if (loading) return <Loading  />;
   if (error) return <p>Error: {error}</p>;
   return (
     <div>
